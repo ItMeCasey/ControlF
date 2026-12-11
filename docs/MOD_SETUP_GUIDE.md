@@ -130,3 +130,21 @@ gh secret set CURSEFORGE_TOKEN --repo ItMeCasey/<RepoName> --body $env:CURSEFORG
    - Written in **Markdown** (paste into CurseForge with description type = Markdown).
    - Reference banner/header images via raw GitHub URLs so they resolve automatically once `branding/` is pushed:
      `https://raw.githubusercontent.com/ItMeCasey/<RepoName>/main/branding/banners/<file>.png`
+
+---
+
+## 7. Wiki Deployment (`https://itmecasey.com/wiki/<modid>/`)
+
+All mod wikis are hosted in the public **`ItMeCasey/itmecasey.com`** repository under `wiki/<modid>/` using the shared `wiki/engine/` renderer.
+
+1. **Author the wiki inside the mod repo** at `wiki/<modid>/` (and/or push directly to `ItMeCasey/itmecasey.com`):
+   - `index.html` — Thin loader shell pointing to `../engine/` (copy from an existing mod under `ItMeCasey/itmecasey.com/wiki/`).
+   - `mod.json` — Mod metadata (`name`, `tagline`, `icon`, `home`, `minecraft`, `loaders`, `license`, `links`, and `nav` sections/pages).
+   - `pages/*.md` — Markdown guide pages matching the `slug` entries in `mod.json`.
+   - `images/*` — `icon.png` (from `branding/icon/icon_128.png`) plus any screenshots/diagrams.
+2. **Deploy to `ItMeCasey/itmecasey.com`**:
+   - Copy `wiki/<modid>/` into `ItMeCasey/itmecasey.com/wiki/<modid>/`.
+   - Register the mod in `ItMeCasey/itmecasey.com/wiki/mods.json`.
+   - Commit and push to `ItMeCasey/itmecasey.com` (`main`) so `https://itmecasey.com/wiki/<modid>/` goes live.
+3. **Link the wiki**:
+   - Add `https://itmecasey.com/wiki/<modid>/` to `README.md`, `curseforge/DESCRIPTION.md`, `branding/LISTING.md`, and `displayURL` in `mods.toml` / `neoforge.mods.toml`.
