@@ -2,6 +2,8 @@
 
 Hover over any item in your inventory, a chest, or a ghost item in **BEI**, **JEI**, **REI**, or **EMI** and press **`Ctrl+F`** to instantly locate every nearby container holding it — or press **`Ctrl+F`** with nothing hovered to open a searchable modal. Each mod loader ships as a **single combined `.jar`** supporting **1.21.1, 26.1.2, 26.2, and 26.3**.
 
+**Wiki & Docs:** [itmecasey.com/wiki/controlf](https://itmecasey.com/wiki/controlf/)
+
 ### Key Features
 - **Hover-to-Find (`Ctrl+F`)**: Works on real inventory slots and ghost items in **Barely Enough Items (BEI)**, **JEI**, **REI**, and **EMI**.
 - **Search Modal**: Press `Ctrl+F` without hovering an item to type item names, `@modid` filters, or `#tag` queries with live item previews.

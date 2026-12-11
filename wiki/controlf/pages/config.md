@@ -1,6 +1,6 @@
 # Configuration (`config/controlf.toml`)
 
-Control+F uses a standard TOML configuration file generated at `config/controlf.toml`:
+Control+F generates a standard TOML config at `config/controlf.toml`:
 
 ```toml
 [search]

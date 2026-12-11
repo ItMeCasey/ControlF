@@ -1,0 +1,46 @@
+{
+  "name": "Control+F",
+  "tagline": "Universal Ctrl+F inventory and mass-storage finder for Fabric, NeoForge, and Forge.",
+  "icon": "images/icon.png",
+  "home": "home",
+  "minecraft": "1.21.1, 26.1.2, 26.2, 26.3",
+  "loaders": "Fabric, NeoForge, Forge",
+  "license": "Control+F is released under the MIT License.",
+  "links": [
+    {
+      "label": "CurseForge",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/controlf"
+    },
+    {
+      "label": "Source",
+      "url": "https://github.com/ItMeCasey/ControlF"
+    },
+    {
+      "label": "Issues",
+      "url": "https://github.com/ItMeCasey/ControlF/issues"
+    }
+  ],
+  "nav": [
+    {
+      "title": "Getting started",
+      "pages": [
+        { "slug": "home", "title": "Control+F" },
+        { "slug": "install", "title": "Install and versions" }
+      ]
+    },
+    {
+      "title": "Features",
+      "pages": [
+        { "slug": "highlights", "title": "Highlight styles & audio" },
+        { "slug": "compat", "title": "Storage & viewer compat" }
+      ]
+    },
+    {
+      "title": "Reference",
+      "pages": [
+        { "slug": "config", "title": "Configuration (TOML)" },
+        { "slug": "faq", "title": "FAQ" }
+      ]
+    }
+  ]
+}

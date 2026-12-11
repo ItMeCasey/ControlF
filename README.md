@@ -2,6 +2,8 @@
 
 Universal `Ctrl+F` inventory and mass-storage finder for **Fabric**, **NeoForge**, and **Forge** (Minecraft **1.21.1**, **26.1.2**, **26.2**, and **26.3**), packaged as combined loader JARs.
 
+**Wiki:** https://itmecasey.com/wiki/controlf/
+
 ## Features
 - **Hover Search (`Ctrl+F`)**: Hover over any item in an inventory or ghost item in **BEI**, **JEI**, **REI**, or **EMI** and press `Ctrl+F` to locate it nearby.
 - **Search Modal**: Press `Ctrl+F` when not hovering an item to type a name, `@mod`, or `#tag` query with live item filtering.
