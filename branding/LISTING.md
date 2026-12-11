@@ -28,5 +28,6 @@
 | File | Use |
 |---|---|
 | `banners/features.png` (1920×1080) | First gallery image (feature overview) |
-| `banners/social.png` (1280×640) | Second gallery image & GitHub social preview |
+| `banners/outlines.png` (1920×1080) | Second gallery image (all 6 outline styles on a wooden chest) |
+| `banners/social.png` (1280×640) | Third gallery image & GitHub social preview |
 | `banners/banner.png` (1600×400) | Top description banner |
