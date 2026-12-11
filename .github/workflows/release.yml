@@ -18,6 +18,9 @@ on:
         type: boolean
         default: false
 
+env:
+  CURSEFORGE_PROJECT: '1866900'
+
 permissions:
   contents: write
 
@@ -69,7 +72,7 @@ jobs:
   publish-curseforge:
     name: Publish ${{ matrix.loader }} to CurseForge
     needs: build
-    if: (github.event_name == 'push' || inputs.publish) && vars.CURSEFORGE_PROJECT != ''
+    if: github.event_name == 'push' || inputs.publish
     runs-on: ubuntu-latest
     strategy:
       max-parallel: 1
@@ -92,7 +95,7 @@ jobs:
       - name: Upload ${{ matrix.name }} JAR to CurseForge
         uses: Kir-Antipov/mc-publish@v3.3
         with:
-          curseforge-id: ${{ vars.CURSEFORGE_PROJECT }}
+          curseforge-id: ${{ env.CURSEFORGE_PROJECT }}
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
           files: dist/ControlF-${{ matrix.loader }}-*.jar
           name: Control+F ${{ needs.build.outputs.version }} (${{ matrix.name }} 1.21.1 & 26.1.2–26.3)
