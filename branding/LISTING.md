@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Project ID | *(assign after creation)* |
+| Project ID | 1866900 |
 | Name | Control+F |
 | Slug | `control-f` |
 | Logo | `icon/icon_512.png` (512×512, square) |
