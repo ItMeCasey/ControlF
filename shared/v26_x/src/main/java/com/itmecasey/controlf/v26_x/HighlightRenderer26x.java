@@ -13,7 +13,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.joml.Matrix4f;
 import org.joml.Vector3fc;
 
@@ -53,14 +55,16 @@ public final class HighlightRenderer26x {
 
         for (ControlFClient.ActiveHighlight h : highlights) {
             BlockPos pos = h.pos();
+            VoxelShape shape = mc.level.getBlockState(pos).getShape(mc.level, pos);
+            AABB box = shape.isEmpty() ? new AABB(0, 0, 0, 1, 1, 1) : shape.bounds();
             double normDist = Math.min(1.0, Math.sqrt(h.distanceSq()) / maxDist);
-            float pad = 0.002f;
-            float minX = pos.getX() - pad;
-            float minY = pos.getY() - pad;
-            float minZ = pos.getZ() - pad;
-            float maxX = pos.getX() + 1.0f + pad;
-            float maxY = pos.getY() + 1.0f + pad;
-            float maxZ = pos.getZ() + 1.0f + pad;
+            float pad = 0.005f;
+            float minX = (float) (pos.getX() + box.minX) - pad;
+            float minY = (float) (pos.getY() + box.minY) - pad;
+            float minZ = (float) (pos.getZ() + box.minZ) - pad;
+            float maxX = (float) (pos.getX() + box.maxX) + pad;
+            float maxY = (float) (pos.getY() + box.maxY) + pad;
+            float maxZ = (float) (pos.getZ() + box.maxZ) + pad;
 
             HighlightGeometry.emitOutline(minX, minY, minZ, maxX, maxY, maxZ, cfg, timeSec, normDist,
                     (x1, y1, z1, x2, y2, z2, nx, ny, nz, r, g, b, a) -> {

@@ -2,6 +2,7 @@ package com.itmecasey.controlf.version;
 
 import com.itmecasey.controlf.ControlFConstants;
 import com.itmecasey.controlf.platform.VersionBridge;
+import com.itmecasey.controlf.v26_2.DevDemoWorld262;
 import com.itmecasey.controlf.v26_2.HighlightRenderer262;
 import com.itmecasey.controlf.v26_2.VersionBridge262;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -27,8 +28,14 @@ public final class VersionBootstrap {
     }
 
     public static void onDevScreen(Screen screen) {
+        DevDemoWorld262.onScreen(screen);
+        if ("true".equalsIgnoreCase(System.getProperty("controlf.smokeExit")) && screen != null) {
+            ControlFConstants.LOGGER.info("Control+F 26.2+ smoke test passed, stopping client.");
+            net.minecraft.client.Minecraft.getInstance().stop();
+        }
     }
 
     public static void onDevTick() {
+        DevDemoWorld262.onTick();
     }
 }

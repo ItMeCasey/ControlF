@@ -11,10 +11,13 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.joml.Matrix4f;
 
 import java.util.List;
@@ -55,34 +58,47 @@ public final class HighlightRenderer1211 {
         MultiBufferSource.BufferSource bufferSource = mc.renderBuffers().bufferSource();
 
         if (cfg.highlightStyle() == HighlightStyle.FILL_AND_OUTLINE) {
+            RenderSystem.depthMask(false);
+            RenderSystem.enablePolygonOffset();
+            RenderSystem.polygonOffset(-1.0f, -1.0f);
             VertexConsumer fillBuffer = bufferSource.getBuffer(RenderType.debugFilledBox());
             for (ControlFClient.ActiveHighlight h : highlights) {
                 BlockPos pos = h.pos();
+                AABB box = blockBounds(mc, pos);
                 double normDist = Math.min(1.0, Math.sqrt(h.distanceSq()) / maxDist);
                 float[] c = HighlightColorMath.computeColor(
                         HighlightStyle.FILL_AND_OUTLINE, cfg.highlightColorRgba(), cfg.secondaryColorRgba(),
                         timeSec, normDist, 0.0, cfg.pulseSpeed(), cfg.rainbowSpeed());
-                float pad = 0.001f;
-                emitFilledBox(fillBuffer, mat,
-                        pos.getX() - pad, pos.getY() - pad, pos.getZ() - pad,
-                        pos.getX() + 1.0f + pad, pos.getY() + 1.0f + pad, pos.getZ() + 1.0f + pad,
+                float pad = 0.004f;
+                LevelRenderer.addChainedFilledBoxVertices(
+                        poseStack, fillBuffer,
+                        pos.getX() + box.minX - pad,
+                        pos.getY() + box.minY - pad,
+                        pos.getZ() + box.minZ - pad,
+                        pos.getX() + box.maxX + pad,
+                        pos.getY() + box.maxY + pad,
+                        pos.getZ() + box.maxZ + pad,
                         c[0], c[1], c[2], c[3] * 0.25f);
             }
             bufferSource.endBatch(RenderType.debugFilledBox());
+            RenderSystem.polygonOffset(0.0f, 0.0f);
+            RenderSystem.disablePolygonOffset();
+            RenderSystem.depthMask(true);
         }
 
         VertexConsumer lineBuffer = bufferSource.getBuffer(RenderType.lines());
 
         for (ControlFClient.ActiveHighlight h : highlights) {
             BlockPos pos = h.pos();
+            AABB box = blockBounds(mc, pos);
             double normDist = Math.min(1.0, Math.sqrt(h.distanceSq()) / maxDist);
-            float pad = 0.002f;
-            float minX = pos.getX() - pad;
-            float minY = pos.getY() - pad;
-            float minZ = pos.getZ() - pad;
-            float maxX = pos.getX() + 1.0f + pad;
-            float maxY = pos.getY() + 1.0f + pad;
-            float maxZ = pos.getZ() + 1.0f + pad;
+            float pad = 0.006f;
+            float minX = (float) (pos.getX() + box.minX) - pad;
+            float minY = (float) (pos.getY() + box.minY) - pad;
+            float minZ = (float) (pos.getZ() + box.minZ) - pad;
+            float maxX = (float) (pos.getX() + box.maxX) + pad;
+            float maxY = (float) (pos.getY() + box.maxY) + pad;
+            float maxZ = (float) (pos.getZ() + box.maxZ) + pad;
 
             HighlightGeometry.emitOutline(minX, minY, minZ, maxX, maxY, maxZ, cfg, timeSec, normDist,
                     (x1, y1, z1, x2, y2, z2, nx, ny, nz, r, g, b, a) -> {
@@ -115,40 +131,11 @@ public final class HighlightRenderer1211 {
         poseStack.popPose();
     }
 
-    private static void emitFilledBox(
-            VertexConsumer buf, Matrix4f mat,
-            float x0, float y0, float z0, float x1, float y1, float z1,
-            float r, float g, float b, float a
-    ) {
-        // Bottom (y0)
-        buf.addVertex(mat, x0, y0, z0).setColor(r, g, b, a);
-        buf.addVertex(mat, x1, y0, z0).setColor(r, g, b, a);
-        buf.addVertex(mat, x1, y0, z1).setColor(r, g, b, a);
-        buf.addVertex(mat, x0, y0, z1).setColor(r, g, b, a);
-        // Top (y1)
-        buf.addVertex(mat, x0, y1, z1).setColor(r, g, b, a);
-        buf.addVertex(mat, x1, y1, z1).setColor(r, g, b, a);
-        buf.addVertex(mat, x1, y1, z0).setColor(r, g, b, a);
-        buf.addVertex(mat, x0, y1, z0).setColor(r, g, b, a);
-        // North (z0)
-        buf.addVertex(mat, x0, y0, z0).setColor(r, g, b, a);
-        buf.addVertex(mat, x0, y1, z0).setColor(r, g, b, a);
-        buf.addVertex(mat, x1, y1, z0).setColor(r, g, b, a);
-        buf.addVertex(mat, x1, y0, z0).setColor(r, g, b, a);
-        // South (z1)
-        buf.addVertex(mat, x1, y0, z1).setColor(r, g, b, a);
-        buf.addVertex(mat, x1, y1, z1).setColor(r, g, b, a);
-        buf.addVertex(mat, x0, y1, z1).setColor(r, g, b, a);
-        buf.addVertex(mat, x0, y0, z1).setColor(r, g, b, a);
-        // West (x0)
-        buf.addVertex(mat, x0, y0, z1).setColor(r, g, b, a);
-        buf.addVertex(mat, x0, y1, z1).setColor(r, g, b, a);
-        buf.addVertex(mat, x0, y1, z0).setColor(r, g, b, a);
-        buf.addVertex(mat, x0, y0, z0).setColor(r, g, b, a);
-        // East (x1)
-        buf.addVertex(mat, x1, y0, z0).setColor(r, g, b, a);
-        buf.addVertex(mat, x1, y1, z0).setColor(r, g, b, a);
-        buf.addVertex(mat, x1, y1, z1).setColor(r, g, b, a);
-        buf.addVertex(mat, x1, y0, z1).setColor(r, g, b, a);
+    private static AABB blockBounds(Minecraft mc, BlockPos pos) {
+        if (mc.level == null) {
+            return new AABB(0, 0, 0, 1, 1, 1);
+        }
+        VoxelShape shape = mc.level.getBlockState(pos).getShape(mc.level, pos);
+        return shape.isEmpty() ? new AABB(0, 0, 0, 1, 1, 1) : shape.bounds();
     }
 }

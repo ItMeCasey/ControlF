@@ -26,7 +26,13 @@ public final class VersionBootstrap {
         HighlightRenderer26x.render(poseStack, camera);
     }
 
-    public static void onDevScreen(Screen screen) {}
+    public static void onDevScreen(Screen screen) {
+        if ("true".equalsIgnoreCase(System.getProperty("controlf.smokeExit"))
+                && screen instanceof net.minecraft.client.gui.screens.TitleScreen) {
+            ControlFConstants.LOGGER.info("Control+F 26.x smoke test passed, stopping client.");
+            net.minecraft.client.Minecraft.getInstance().stop();
+        }
+    }
 
     public static void onDevTick() {}
 }

@@ -4,6 +4,23 @@ plugins {
 
 neoForge {
     version = property("mc_26_3_neoforge") as String
+
+    runs {
+        create("client") {
+            client()
+            val smoke = System.getProperty("controlf.smokeExit")
+            if (smoke != null) {
+                systemProperty("controlf.smokeExit", smoke)
+            }
+            programArguments.addAll("--width", "1280", "--height", "720")
+        }
+    }
+
+    mods {
+        create("controlf") {
+            sourceSet(sourceSets.main.get())
+        }
+    }
 }
 
 sourceSets {

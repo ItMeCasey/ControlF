@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.12.2
+- **Block Bounding Box Outlines**: Outlines and `FILL_AND_OUTLINE` fills now hug each block's actual `VoxelShape` bounding box (chests, barrels, slabs, terminals, etc.) instead of a full 1×1×1 cube.
+- **Z-Fighting Fix**: Fixed `FILL_AND_OUTLINE` z-fighting and diagonal strip artifacts on 1.21.1 (`LevelRenderer.addChainedFilledBoxVertices` + `depthMask(false)` + `polygonOffset`), and added `FILL_AND_OUTLINE` cuboid fill on 26.2+.
+- **Documented TOML Config**: Added detailed comments for every entry in `config/controlf.toml`, including all available text values for `massStorageMode`, `style`, and hex colors.
+
 ## 2026.12.1
 - Initial release of **Control+F** (`com.itmecasey.controlf`) with combined loader JARs for **Fabric**, **NeoForge**, and **Forge** supporting Minecraft **1.21.1**, **26.1.2**, **26.2**, and **26.3**.
 - **Hover Search (`Ctrl+F`)**: Hover over any item in your inventory, a container, or a ghost item in **BEI**, **JEI**, **REI**, or **EMI** and press `Ctrl+F` to search nearby inventories.

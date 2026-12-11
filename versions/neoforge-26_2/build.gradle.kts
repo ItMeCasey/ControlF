@@ -4,6 +4,23 @@ plugins {
 
 neoForge {
     version = property("mc_26_2_neoforge") as String
+
+    runs {
+        create("client") {
+            client()
+            val demo = System.getProperty("controlf.demoWorld")
+            if (demo != null) {
+                systemProperty("controlf.demoWorld", demo)
+            }
+            programArguments.addAll("--width", "1280", "--height", "720")
+        }
+    }
+
+    mods {
+        create("controlf") {
+            sourceSet(sourceSets.main.get())
+        }
+    }
 }
 
 sourceSets {
