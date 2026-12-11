@@ -5,6 +5,7 @@ plugins {
 sourceSets {
     main {
         java.srcDirs(
+            rootProject.file("core/src/main/java"),
             rootProject.file("shared/common/src/main/java"),
             rootProject.file("shared/fabric/src/main/java"),
             rootProject.file("shared/fabric_1_21_1/src/main/java"),
@@ -30,5 +31,4 @@ dependencies {
     mappings(loom.officialMojangMappings())
     modImplementation("net.fabricmc:fabric-loader:${property("fabric_loader_version")}")
     modImplementation("net.fabricmc.fabric-api:fabric-api:${property("mc_1_21_1_fabric_api")}")
-    implementation(project(":core"))
 }

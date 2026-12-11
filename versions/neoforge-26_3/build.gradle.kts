@@ -9,6 +9,7 @@ neoForge {
 sourceSets {
     main {
         java.srcDirs(
+            rootProject.file("core/src/main/java"),
             rootProject.file("shared/common/src/main/java"),
             rootProject.file("shared/neoforge/src/main/java"),
             rootProject.file("shared/neoforge_26_x/src/main/java"),
@@ -30,5 +31,4 @@ tasks.processResources {
 }
 
 dependencies {
-    implementation(project(":core"))
 }

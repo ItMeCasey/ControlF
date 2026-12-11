@@ -4,11 +4,29 @@ plugins {
 
 neoForge {
     version = property("mc_1_21_1_neoforge") as String
+
+    runs {
+        create("client") {
+            client()
+            val captureFlag = System.getProperty("controlf.captureOutlines")
+            if (captureFlag != null) {
+                systemProperty("controlf.captureOutlines", captureFlag)
+            }
+            programArguments.addAll("--width", "1280", "--height", "720")
+        }
+    }
+
+    mods {
+        create("controlf") {
+            sourceSet(sourceSets.main.get())
+        }
+    }
 }
 
 sourceSets {
     main {
         java.srcDirs(
+            rootProject.file("core/src/main/java"),
             rootProject.file("shared/common/src/main/java"),
             rootProject.file("shared/neoforge/src/main/java"),
             rootProject.file("shared/neoforge_1_21_1/src/main/java"),
@@ -30,5 +48,4 @@ tasks.processResources {
 }
 
 dependencies {
-    implementation(project(":core"))
 }

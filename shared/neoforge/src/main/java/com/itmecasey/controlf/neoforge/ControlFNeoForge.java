@@ -88,6 +88,7 @@ public final class ControlFNeoForge implements PlatformBridge {
 
     private void onClientTick(ClientTickEvent.Post event) {
         ControlFClient.onClientTick();
+        VersionBootstrap.onDevTick();
         Minecraft mc = Minecraft.getInstance();
         if (VersionBridge.Holder.get().getScreen(mc) == null && searchKey != null && searchKey.consumeClick()
                 && VersionBridge.Holder.get().isCtrlDown(mc)) {
@@ -108,6 +109,7 @@ public final class ControlFNeoForge implements PlatformBridge {
     }
 
     private void onScreenInit(ScreenEvent.Init.Post event) {
+        VersionBootstrap.onDevScreen(event.getScreen());
         if (event.getScreen() instanceof AbstractContainerScreen<?> acs) {
             ControlFClient.onContainerScreenOpened(acs);
         }

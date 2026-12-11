@@ -1,21 +1,17 @@
-![Control+F](branding/banners/banner.png)
-
 # Control+F
 
-Universal `Ctrl+F` inventory and mass-storage finder for **Fabric**, **Forge**, and **NeoForge** (Minecraft **1.21.1**, **26.1.2**, **26.2**, and **26.3**) packaged as combined universal jars.
+Universal `Ctrl+F` inventory and mass-storage finder for **Fabric**, **NeoForge**, and **Forge** (Minecraft **1.21.1**, **26.1.2**, **26.2**, and **26.3**), packaged as combined loader JARs.
 
 ## Features
+- **Hover Search (`Ctrl+F`)**: Hover over any item in an inventory or ghost item in **BEI**, **JEI**, **REI**, or **EMI** and press `Ctrl+F` to locate it nearby.
+- **Search Modal**: Press `Ctrl+F` when not hovering an item to type a name, `@mod`, or `#tag` query with live item filtering.
+- **3D Outward Search & Spatial Ding**: Scans outward in all 3 axes (`±X`, `±Y`, `±Z`) from your position and plays a spatial 3D bell ding from the nearest matched blocks.
+- **6 Customizable Highlight Styles**: `SOLID`, `PULSING`, `RAINBOW_RUN`, `DISTANCE_GRADIENT`, `CORNER_BRACKETS`, and `FILL_AND_OUTLINE` via `config/controlf.toml`.
+- **Mass Storage & 3rd-Party Compat**: Supports **Barely Storage**, **AE2**, **Refined Storage**, **Sophisticated Storage**, and standard loader item APIs (highlighting the closest connected terminal by default).
+- **Client Session Cache**: Caches opened containers client-side so searches still work on unmodded servers.
 
-- **Instant Hover Search**: Press `Ctrl+F` while hovering over any item in your inventory or a ghost item in **BEI**, **JEI**, **REI**, or **EMI** to immediately highlight nearby containers holding that item.
-- **Search Modal**: Press `Ctrl+F` with nothing hovered to open a searchable item modal (`name`, `@mod`, `#tag`).
-- **3D Outward Scan**: Searches outward in all 3 axes (`±X`, `±Y`, `±Z`) from the player within a configurable radius (`config/controlf.toml`).
-- **6 Highlight Styles**: `SOLID`, `PULSING`, `RAINBOW_RUN`, `DISTANCE_GRADIENT`, `CORNER_BRACKETS`, and `FILL_AND_OUTLINE`.
-- **Spatial 3D Ding Audio**: Matched blocks emit a directional ding sound from their block position.
-- **Mass Storage & 3rd-Party Storage**: Supports **Barely Storage**, **AE2**, **Refined Storage** (highlighting the closest connected terminal by default), **Sophisticated Storage**, **Functional Storage**, and standard loader item APIs.
-- **Client Session Cache**: Automatically caches opened containers so `Ctrl+F` still works on unmodded servers.
-
-## Building
-
+## Building Combined JARs
 ```bash
-./gradlew buildCombinedJars
+./gradlew :core:test buildCombinedJars
 ```
+Outputs are written to `build/libs/ControlF-<loader>-1.21.1-26.3-<version>.jar`.

@@ -53,6 +53,24 @@ public final class HighlightRenderer1211 {
                 cfg.highlightStyle(), cfg.lineThickness(), timeSec, cfg.pulseSpeed()));
 
         MultiBufferSource.BufferSource bufferSource = mc.renderBuffers().bufferSource();
+
+        if (cfg.highlightStyle() == HighlightStyle.FILL_AND_OUTLINE) {
+            VertexConsumer fillBuffer = bufferSource.getBuffer(RenderType.debugFilledBox());
+            for (ControlFClient.ActiveHighlight h : highlights) {
+                BlockPos pos = h.pos();
+                double normDist = Math.min(1.0, Math.sqrt(h.distanceSq()) / maxDist);
+                float[] c = HighlightColorMath.computeColor(
+                        HighlightStyle.FILL_AND_OUTLINE, cfg.highlightColorRgba(), cfg.secondaryColorRgba(),
+                        timeSec, normDist, 0.0, cfg.pulseSpeed(), cfg.rainbowSpeed());
+                float pad = 0.001f;
+                emitFilledBox(fillBuffer, mat,
+                        pos.getX() - pad, pos.getY() - pad, pos.getZ() - pad,
+                        pos.getX() + 1.0f + pad, pos.getY() + 1.0f + pad, pos.getZ() + 1.0f + pad,
+                        c[0], c[1], c[2], c[3] * 0.25f);
+            }
+            bufferSource.endBatch(RenderType.debugFilledBox());
+        }
+
         VertexConsumer lineBuffer = bufferSource.getBuffer(RenderType.lines());
 
         for (ControlFClient.ActiveHighlight h : highlights) {
@@ -95,5 +113,42 @@ public final class HighlightRenderer1211 {
         }
         RenderSystem.lineWidth(1.0f);
         poseStack.popPose();
+    }
+
+    private static void emitFilledBox(
+            VertexConsumer buf, Matrix4f mat,
+            float x0, float y0, float z0, float x1, float y1, float z1,
+            float r, float g, float b, float a
+    ) {
+        // Bottom (y0)
+        buf.addVertex(mat, x0, y0, z0).setColor(r, g, b, a);
+        buf.addVertex(mat, x1, y0, z0).setColor(r, g, b, a);
+        buf.addVertex(mat, x1, y0, z1).setColor(r, g, b, a);
+        buf.addVertex(mat, x0, y0, z1).setColor(r, g, b, a);
+        // Top (y1)
+        buf.addVertex(mat, x0, y1, z1).setColor(r, g, b, a);
+        buf.addVertex(mat, x1, y1, z1).setColor(r, g, b, a);
+        buf.addVertex(mat, x1, y1, z0).setColor(r, g, b, a);
+        buf.addVertex(mat, x0, y1, z0).setColor(r, g, b, a);
+        // North (z0)
+        buf.addVertex(mat, x0, y0, z0).setColor(r, g, b, a);
+        buf.addVertex(mat, x0, y1, z0).setColor(r, g, b, a);
+        buf.addVertex(mat, x1, y1, z0).setColor(r, g, b, a);
+        buf.addVertex(mat, x1, y0, z0).setColor(r, g, b, a);
+        // South (z1)
+        buf.addVertex(mat, x1, y0, z1).setColor(r, g, b, a);
+        buf.addVertex(mat, x1, y1, z1).setColor(r, g, b, a);
+        buf.addVertex(mat, x0, y1, z1).setColor(r, g, b, a);
+        buf.addVertex(mat, x0, y0, z1).setColor(r, g, b, a);
+        // West (x0)
+        buf.addVertex(mat, x0, y0, z1).setColor(r, g, b, a);
+        buf.addVertex(mat, x0, y1, z1).setColor(r, g, b, a);
+        buf.addVertex(mat, x0, y1, z0).setColor(r, g, b, a);
+        buf.addVertex(mat, x0, y0, z0).setColor(r, g, b, a);
+        // East (x1)
+        buf.addVertex(mat, x1, y0, z0).setColor(r, g, b, a);
+        buf.addVertex(mat, x1, y1, z0).setColor(r, g, b, a);
+        buf.addVertex(mat, x1, y1, z1).setColor(r, g, b, a);
+        buf.addVertex(mat, x1, y0, z1).setColor(r, g, b, a);
     }
 }

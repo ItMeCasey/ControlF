@@ -5,6 +5,7 @@ plugins {
 sourceSets {
     main {
         java.srcDirs(
+            rootProject.file("core/src/main/java"),
             rootProject.file("shared/common/src/main/java"),
             rootProject.file("shared/forge/src/main/java"),
             rootProject.file("shared/forge_1_21_1/src/main/java"),
@@ -27,5 +28,4 @@ tasks.processResources {
 
 dependencies {
     implementation(minecraft.dependency("net.minecraftforge:forge:${property("mc_1_21_1_forge")}"))
-    implementation(project(":core"))
 }

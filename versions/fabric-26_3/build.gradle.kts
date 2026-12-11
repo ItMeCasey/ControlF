@@ -5,6 +5,7 @@ plugins {
 sourceSets {
     main {
         java.srcDirs(
+            rootProject.file("core/src/main/java"),
             rootProject.file("shared/common/src/main/java"),
             rootProject.file("shared/fabric/src/main/java"),
             rootProject.file("shared/fabric_26_x/src/main/java"),
@@ -29,5 +30,4 @@ dependencies {
     minecraft("com.mojang:minecraft:26.3")
     implementation("net.fabricmc:fabric-loader:${property("fabric_loader_version")}")
     implementation("net.fabricmc.fabric-api:fabric-api:${property("mc_26_3_fabric_api")}")
-    implementation(project(":core"))
 }

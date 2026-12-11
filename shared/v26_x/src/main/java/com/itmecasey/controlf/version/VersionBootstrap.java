@@ -6,6 +6,7 @@ import com.itmecasey.controlf.v26_x.HighlightRenderer26x;
 import com.itmecasey.controlf.v26_x.VersionBridge26x;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Camera;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 
@@ -24,4 +25,8 @@ public final class VersionBootstrap {
     public static void renderHighlights(PoseStack poseStack, Camera camera) {
         HighlightRenderer26x.render(poseStack, camera);
     }
+
+    public static void onDevScreen(Screen screen) {}
+
+    public static void onDevTick() {}
 }
