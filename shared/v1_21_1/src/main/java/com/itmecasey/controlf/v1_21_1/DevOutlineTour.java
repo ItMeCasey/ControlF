@@ -38,6 +38,7 @@ public final class DevOutlineTour {
 
     private static boolean worldLaunched = false;
     private static boolean scenePrepared = false;
+    private static boolean styleApplied = false;
     private static boolean finished = false;
     private static int waitTicks = 0;
     private static int styleIndex = 0;
@@ -94,22 +95,26 @@ public final class DevOutlineTour {
 
         if (styleIndex < STYLES.length) {
             HighlightStyle style = STYLES[styleIndex];
-            ControlFMod.config().setHighlightStyle(style);
-            // Distance gradient looks great at ~0.35 normalized dist; use 0.0 -> full primary/secondary blend
-            double distSq = style == HighlightStyle.DISTANCE_GRADIENT
-                    ? Math.pow(ControlFMod.config().searchRadius() * 0.45, 2)
-                    : 4.0;
-            ControlFClient.onSearchResultsReceived(
-                    List.of(new SearchResultEntry(0, -60, 0, 64, "chest", distSq)),
-                    "oak_chest"
-            );
+            if (!styleApplied) {
+                ControlFMod.config().setHighlightStyle(style);
+                double distSq = style == HighlightStyle.DISTANCE_GRADIENT
+                        ? Math.pow(ControlFMod.config().searchRadius() * 0.45, 2)
+                        : 4.0;
+                ControlFClient.onSearchResultsReceived(
+                        List.of(new SearchResultEntry(0, -60, 0, 64, "chest", distSq)),
+                        "oak_chest"
+                );
+                styleApplied = true;
+                settleTicks = 6;
+                return;
+            }
 
-            // Wait a few ticks on first switch, then grab screenshot
             String filename = "outline_" + style.name().toLowerCase() + ".png";
             ControlFConstants.LOGGER.info("DevOutlineTour: Capturing {}", filename);
             Screenshot.grab(mc.gameDirectory, filename, mc.getMainRenderTarget(), msg -> {});
+            styleApplied = false;
             styleIndex++;
-            settleTicks = 12;
+            settleTicks = 6;
             return;
         }
 
