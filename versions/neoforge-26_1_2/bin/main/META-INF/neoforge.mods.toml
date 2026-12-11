@@ -1,0 +1,10 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="controlf"
+version="${version}"
+displayName="Control+F"
+authors="ItMeCasey"
+description='''Universal Ctrl+F inventory and mass-storage finder for chests, modded containers, BEI/JEI/REI/EMI ghost items, Barely Storage, AE2, and Refined Storage.'''

@@ -1,0 +1,195 @@
+<!doctype html>
+<!--
+  Renders the Control+F banners in the exact same style as BEI/BarelyStorage.
+  branding/source/render_banners.py screenshots every asset with headless Chrome.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --bg0: #0f0e1a; --bg1: #1a1830; --edge: #2e2a46;
+    --cy: #2ec4d6; --cy-hi: #b4f6ff; --cy-lo: #1b7f95;
+    --blue: #4a9bff; --text: #f4f2ff; --muted: #a9a4c8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg0); overflow: hidden; }
+  body { font-family: "Bahnschrift", "Segoe UI", sans-serif; color: var(--text); }
+  .stage { position: relative; overflow: hidden;
+    background:
+      radial-gradient(ellipse at 18% 40%, rgba(46,196,214,.16), transparent 55%),
+      radial-gradient(ellipse at 85% 70%, rgba(74,155,255,.12), transparent 50%),
+      linear-gradient(160deg, var(--bg1), var(--bg0)); }
+  .stage::before { content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 32px 32px; }
+  .stage > * { position: relative; }
+  canvas { image-rendering: pixelated; display: block; }
+  .icon { image-rendering: pixelated; display: block; filter: drop-shadow(0 10px 24px rgba(0,0,0,.5)); }
+  .tag { font-size: 28px; color: var(--muted); letter-spacing: .5px; }
+  .tag b { color: var(--text); font-weight: 600; }
+  .meta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .pill { font-size: 20px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--edge);
+    background: rgba(255,255,255,.04); color: var(--muted); }
+  .pill.on { color: var(--bg0); background: var(--cy); border-color: var(--cy); font-weight: 600; }
+
+  .panel { display: inline-flex; flex-direction: column; gap: 10px; padding: 14px 18px 16px; border-radius: 6px;
+    background: rgba(16, 14, 28, .94); border: 2px solid #3a3360;
+    box-shadow: inset 0 0 0 2px rgba(0,0,0,.6), 0 18px 40px rgba(0,0,0,.45); }
+  .search { height: 26px; border-radius: 3px; background: #1d1a30; border: 1px solid #000; display: flex;
+    align-items: center; padding-left: 8px; font-size: 16px; color: var(--blue); }
+  .search i { color: var(--muted); font-style: normal; margin-left: 6px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 44px); gap: 6px; }
+  .slot { width: 44px; height: 44px; border-radius: 3px; background: #24203a; display: grid; place-items: center;
+    box-shadow: inset 2px 2px 0 #0c0b16, inset -2px -2px 0 #4a4670; }
+  .slot.hit { box-shadow: inset 0 0 0 2px var(--cy), 0 0 12px rgba(46,196,214,.45); }
+  .stat { font-size: 15px; color: var(--muted); }
+  .stat b { color: var(--cy); font-weight: 600; }
+  .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 38px; }
+  .card { padding: 26px 28px; border-radius: 10px; background: rgba(16,14,28,.88); border: 2px solid var(--edge); }
+  .card h3 { font-size: 26px; color: var(--cy); margin-bottom: 10px; }
+  .card p { font-size: 20px; line-height: 1.45; color: var(--muted); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const FONT = {
+  A:[".###.","#...#","#...#","#####","#...#","#...#","#...#"],
+  B:["####.","#...#","#...#","####.","#...#","#...#","####."],
+  C:[".###.","#...#","#....","#....","#....","#...#",".###."],
+  D:["####.","#...#","#...#","#...#","#...#","#...#","####."],
+  E:["#####","#....","#....","####.","#....","#....","#####"],
+  F:["#####","#....","#....","####.","#....","#....","#...."],
+  G:[".###.","#...#","#....","#.###","#...#","#...#",".###."],
+  H:["#...#","#...#","#...#","#####","#...#","#...#","#...#"],
+  I:["###",".#.",".#.",".#.",".#.",".#.","###"],
+  K:["#...#","#..#.","#.#..","##...","#.#..","#..#.","#...#"],
+  L:["#....","#....","#....","#....","#....","#....","#####"],
+  M:["#...#","##.##","#.#.#","#.#.#","#...#","#...#","#...#"],
+  N:["#...#","##..#","#.#.#","#..##","#...#","#...#","#...#"],
+  O:[".###.","#...#","#...#","#...#","#...#","#...#",".###."],
+  P:["####.","#...#","#...#","####.","#....","#....","#...."],
+  Q:[".###.","#...#","#...#","#...#","#.#.#","#..#.",".##.#"],
+  R:["####.","#...#","#...#","####.","#.#..","#..#.","#...#"],
+  S:[".####","#....","#....",".###.","....#","....#","####."],
+  T:["#####","..#..","..#..","..#..","..#..","..#..","..#.."],
+  U:["#...#","#...#","#...#","#...#","#...#","#...#",".###."],
+  V:["#...#","#...#","#...#","#...#","#...#",".#.#.","..#.."],
+  W:["#...#","#...#","#.#.#","#.#.#","##.##","#...#","#...#"],
+  Y:["#...#","#...#",".#.#.","..#..","..#..","..#..","..#.."],
+  "+":[".....","..#..","..#..","#####","..#..","..#..","....."],
+  " ":["...","...","...","...","...","...","..."],
+};
+
+function drawPixelTitle(canvas, text, scale, gradTop, gradBot) {
+  text = text.toUpperCase();
+  let width = 0;
+  for (const ch of text) width += ((FONT[ch] || FONT[" "])[0].length + 1) * scale;
+  width = Math.max(1, width - scale);
+  const height = 7 * scale;
+  canvas.width = width + scale;
+  canvas.height = height + scale;
+  const ctx = canvas.getContext("2d");
+  const grad = ctx.createLinearGradient(0, 0, 0, height);
+  grad.addColorStop(0, gradTop);
+  grad.addColorStop(1, gradBot);
+  let x = 0;
+  for (const ch of text) {
+    const rows = FONT[ch] || FONT[" "];
+    for (let r = 0; r < rows.length; r++) {
+      for (let c = 0; c < rows[r].length; c++) {
+        if (rows[r][c] === "#") {
+          ctx.fillStyle = "#08070f";
+          ctx.fillRect(x + c * scale + scale, r * scale + scale, scale, scale);
+          ctx.fillStyle = grad;
+          ctx.fillRect(x + c * scale, r * scale, scale, scale);
+        }
+      }
+    }
+    x += (rows[0].length + 1) * scale;
+  }
+}
+
+const iconSrc = "../icon/icon_128.png";
+const root = document.getElementById("root");
+const mode = (location.hash || "#banner").slice(1);
+
+if (mode === "banner") {
+  root.innerHTML = `
+    <div class="stage" style="width:800px;height:150px;display:flex;align-items:center;padding:0 28px;gap:22px;">
+      <img class="icon" src="${iconSrc}" width="102" height="102">
+      <div style="flex:1;min-width:0;">
+        <canvas id="t"></canvas>
+        <div class="tag" style="font-size:17px;margin-top:6px;">Find items in nearby chests &amp; storage. <b>Just hit Ctrl+F.</b></div>
+        <div class="meta" style="margin-top:10px;gap:8px;">
+          <span class="pill on" style="font-size:13px;padding:4px 10px;">Fabric • Forge • NeoForge</span>
+          <span class="pill" style="font-size:13px;padding:4px 10px;">1.21.1 – 26.3</span>
+          <span class="pill" style="font-size:13px;padding:4px 10px;">BEI / JEI / REI / EMI</span>
+        </div>
+      </div>
+      <div class="panel" style="transform:rotate(-2.5deg);padding:10px 12px;gap:7px;">
+        <div class="search" style="font-size:12px;height:20px;width:140px;">Ctrl+F <i>diamond</i></div>
+        <div class="grid3" style="grid-template-columns:repeat(3,34px);gap:4px;">
+          <div class="slot" style="width:34px;height:34px;"></div>
+          <div class="slot hit" style="width:34px;height:34px;background:#1e3640;"></div>
+          <div class="slot" style="width:34px;height:34px;"></div>
+        </div>
+        <div class="stat" style="font-size:11px;">Found <b>3</b> locations • Ding!</div>
+      </div>
+    </div>`;
+  drawPixelTitle(document.getElementById("t"), "CONTROL+F", 5, "#b4f6ff", "#1b7f95");
+} else if (mode.startsWith("h_")) {
+  const titles = {
+    h_features: "FEATURES",
+    h_keys: "CONTROLS",
+    h_storage: "STORAGE & VERSIONS",
+    h_faq: "FAQ",
+  };
+  root.innerHTML = `
+    <div class="stage" style="width:800px;height:46px;display:flex;align-items:center;padding:0 16px;gap:12px;border-top:2px solid var(--cy);">
+      <img class="icon" src="${iconSrc}" width="30" height="30">
+      <canvas id="t"></canvas>
+    </div>`;
+  drawPixelTitle(document.getElementById("t"), titles[mode] || "SECTION", 3, "#b4f6ff", "#1b7f95");
+} else if (mode === "social") {
+  root.innerHTML = `
+    <div class="stage" style="width:1280px;height:640px;display:flex;align-items:center;padding:0 96px;gap:56px;">
+      <img class="icon" src="../icon/icon_256.png" width="230" height="230">
+      <div>
+        <canvas id="t"></canvas>
+        <div class="tag" style="margin-top:20px;">Press <b>Ctrl+F</b> anywhere to find items across chests &amp; mass storage.</div>
+        <div class="meta" style="margin-top:28px;">
+          <span class="pill on">Fabric • Forge • NeoForge</span>
+          <span class="pill">1.21.1 – 26.3 Combined Jars</span>
+          <span class="pill">Spatial Ding + 6 Outlines</span>
+        </div>
+      </div>
+    </div>`;
+  drawPixelTitle(document.getElementById("t"), "CONTROL+F", 10, "#b4f6ff", "#1b7f95");
+} else if (mode === "features") {
+  root.innerHTML = `
+    <div class="stage" style="width:1920px;height:1080px;padding:86px 110px;">
+      <div style="display:flex;align-items:center;gap:28px;">
+        <img class="icon" src="../icon/icon_128.png" width="96" height="96">
+        <div>
+          <canvas id="t"></canvas>
+          <div class="tag" style="margin-top:10px;">Universal inventory &amp; mass-storage finder for <b>Minecraft 1.21.1 – 26.3</b></div>
+        </div>
+      </div>
+      <div class="card-grid">
+        <div class="card"><h3>Hover or Modal Search</h3><p>Press Ctrl+F over any inventory slot or BEI / JEI / REI / EMI ghost item, or open the search modal.</p></div>
+        <div class="card"><h3>3D Outward Scan</h3><p>Expands outward in X, Y, and Z from your feet within a configurable TOML radius.</p></div>
+        <div class="card"><h3>6 Highlight Styles</h3><p>Solid, Pulsing, Rainbow Run, Distance Gradient, Corner Brackets, and Fill + Outline.</p></div>
+        <div class="card"><h3>Spatial 3D Ding Audio</h3><p>Matched blocks emit a directional ding sound so you hear where your items are.</p></div>
+        <div class="card"><h3>Mass Storage Networks</h3><p>Barely Storage, AE2, and Refined Storage highlight the closest connected terminal.</p></div>
+        <div class="card"><h3>Client Session Cache</h3><p>Automatically caches opened chests so Ctrl+F works even on unmodded servers.</p></div>
+      </div>
+    </div>`;
+  drawPixelTitle(document.getElementById("t"), "CONTROL+F", 9, "#b4f6ff", "#1b7f95");
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "controlf",
+  "version": "${version}",
+  "name": "Control+F",
+  "description": "Universal Ctrl+F inventory and mass-storage finder for chests, modded containers, BEI/JEI/REI/EMI ghost items, Barely Storage, AE2, and Refined Storage.",
+  "authors": [
+    "ItMeCasey"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.itmecasey.controlf.fabric.ControlFFabric"
+    ],
+    "client": [
+      "com.itmecasey.controlf.fabric.ControlFFabricClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "fabric-api": "*"
+  }
+}

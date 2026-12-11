@@ -1,0 +1,81 @@
+name: Bug report
+description: Something in Control+F doesn't work the way it should.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. If the game crashed, use **Crash report** instead.
+        If a specific storage mod or recipe viewer isn't detected, you can also use **Storage or viewer compatibility**.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you saw, and what you expected to see.
+      placeholder: When I press Ctrl+F over a Sophisticated Storage chest item, it doesn't highlight the chest.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open inventory or hover an item in BEI/JEI
+        2. Press Ctrl+F
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Control+F version
+      description: From the jar's file name or the mod list.
+    validations:
+      required: true
+  - type: dropdown
+    id: minecraft
+    attributes:
+      label: Minecraft version
+      options:
+        - "26.3"
+        - "26.2"
+        - "26.1.2"
+        - "1.21.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: loader
+    attributes:
+      label: Loader
+      options:
+        - Fabric
+        - Forge
+        - NeoForge
+    validations:
+      required: true
+  - type: input
+    id: loader_version
+    attributes:
+      label: Loader version
+      placeholder: Fabric 0.20.1 / Forge 64.1.6 / NeoForge 26.1.2.130
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where is Control+F installed?
+      options:
+        - Single player
+        - Client only (using session cache on an unmodded server)
+        - Client and server
+    validations:
+      required: true
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods
+      description: Relevant storage or recipe-viewer mods (e.g. Barely Storage, AE2, Refined Storage, Sophisticated Storage, BEI, JEI, REI, EMI).
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshots or video
+      description: Drag images or a short clip in here.
