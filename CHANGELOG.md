@@ -2,6 +2,7 @@
 
 ## 2026.12.3
 
+- Fixed: the combined Fabric jar did not work on Minecraft 26.x. It now holds a separate build for each Minecraft version and Fabric picks the right one.
 - Fixed: on Minecraft 26.3, left-clicking an item in the search window did nothing. Minecraft 26.3 numbers the mouse buttons 1 (left), 2 (middle) and 3 (right).
 
 ## 2026.12.2
