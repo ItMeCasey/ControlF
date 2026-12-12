@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-12
-Summary: 2026.12.2 is the latest tag; 2026.12.3 (search window left click on 26.3) is committed and not released.
+Summary: 2026.12.3 is released with one jar per loader and Minecraft version.
 Spend: none
 
 ## Released
@@ -9,7 +9,7 @@ Spend: none
 - [x] Outlines follow block shapes, TOML config documented (2026.12.2) (w:2)
 
 ## Fixes
-- [~] 2026.12.3: left click on 26.3; compiled, not tried in a client, not released (w:1)
+- [~] 2026.12.3: left click on 26.3; compiled, not tried in a client, released as 2026.12.3 (w:1)
 
 ## Fabric packaging
-- [x] One release jar per loader and Minecraft version; loads to the title screen on every build, not released (w:3)
+- [x] One release jar per loader and Minecraft version; loads to the title screen on every build, released as 2026.12.3 (w:3)
