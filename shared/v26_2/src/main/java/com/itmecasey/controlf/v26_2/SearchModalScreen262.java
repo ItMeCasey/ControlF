@@ -1,5 +1,6 @@
 package com.itmecasey.controlf.v26_2;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.itmecasey.controlf.ControlFConstants;
 import com.itmecasey.controlf.client.ControlFClient;
 import com.itmecasey.controlf.client.SearchModalModel;
@@ -100,7 +101,7 @@ public final class SearchModalScreen262 extends Screen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() == 0) {
+        if (uiButton(event.button()) == 0) {
             double mouseX = event.x();
             double mouseY = event.y();
             List<ItemStack> items = model.filteredItems();
@@ -143,5 +144,20 @@ public final class SearchModalScreen262 extends Screen {
     @Override
     public boolean isPauseScreen() {
         return false;
+    }
+
+    /**
+     * The game's mouse button as the shared screens number it (0 left, 1 right, 2 middle). 26.3 numbers them 1, 3, 2.
+     * Looked up by name at run time: InputConstants.MOUSE_BUTTON_* would be copied into the class at compile time,
+     * and the combined jar runs this class on versions other than the one it was compiled for.
+     */
+    private static int uiButton(int button) {
+        if (button == InputConstants.getKey("key.mouse.left").getValue()) {
+            return 0;
+        }
+        if (button == InputConstants.getKey("key.mouse.right").getValue()) {
+            return 1;
+        }
+        return button == InputConstants.getKey("key.mouse.middle").getValue() ? 2 : button;
     }
 }

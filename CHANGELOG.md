@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.3
+
+- Fixed: on Minecraft 26.3, left-clicking an item in the search window did nothing. Minecraft 26.3 numbers the mouse buttons 1 (left), 2 (middle) and 3 (right).
+
 ## 2026.12.2
 - **Block Bounding Box Outlines**: Outlines and `FILL_AND_OUTLINE` fills now hug each block's actual `VoxelShape` bounding box (chests, barrels, slabs, terminals, etc.) instead of a full 1×1×1 cube.
 - **Z-Fighting Fix**: Fixed `FILL_AND_OUTLINE` z-fighting and diagonal strip artifacts on 1.21.1 (`LevelRenderer.addChainedFilledBoxVertices` + `depthMask(false)` + `polygonOffset`), and added `FILL_AND_OUTLINE` cuboid fill on 26.2+.
