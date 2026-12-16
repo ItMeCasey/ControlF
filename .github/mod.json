@@ -1,0 +1,17 @@
+{
+  "id": "controlf",
+  "name": "Control+F",
+  "curseforge": {
+    "project_id": 1866900
+  },
+  "single": {
+    "java": [
+      25,
+      21
+    ],
+    "tasks": [
+      ":core:test",
+      "buildReleaseJars"
+    ]
+  }
+}
