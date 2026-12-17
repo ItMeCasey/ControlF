@@ -1,3 +1,5 @@
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/RkT9kcMdzT) [![Wiki](https://img.shields.io/badge/Wiki-Read-2ea44f)](https://itmecasey.com/wiki/controlf/)
+
 **Universal `Ctrl+F` inventory & mass-storage finder for Minecraft.**
 
 Hover over any item in your inventory, a chest, or a ghost item in **BEI**, **JEI**, **REI**, or **EMI** and press **`Ctrl+F`** to instantly locate every nearby container holding it — or press **`Ctrl+F`** with nothing hovered to open a searchable modal. Each mod loader ships as a **single combined `.jar`** supporting **1.21.1, 26.1.2, 26.2, and 26.3**.
