@@ -1,5 +1,7 @@
 # Control+F
 
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/RkT9kcMdzT) [![Wiki](https://img.shields.io/badge/Wiki-Read-2ea44f)](https://itmecasey.com/wiki/controlf/)
+
 Universal `Ctrl+F` inventory and mass-storage finder for **Fabric**, **NeoForge**, and **Forge** (Minecraft **1.21.1**, **26.1.2**, **26.2**, and **26.3**), packaged as combined loader JARs.
 
 **Wiki:** https://itmecasey.com/wiki/controlf/
