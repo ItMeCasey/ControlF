@@ -96,14 +96,6 @@ def make_banner():
     draw.text((400, 96), "Control+F", font=title_font, fill=TEXT)
     draw.text((404, 212), "Universal Inventory & Mass-Storage Finder", font=sub_font, fill=MUTED)
 
-    badges = ["Fabric  •  Forge  •  NeoForge", "MC 1.21.1 – 26.3 Combined Jars", "BEI / JEI / REI / EMI"]
-    bx = 404
-    for badge in badges:
-        tb = draw.textbbox((0, 0), badge, font=tag_font)
-        bw = (tb[2] - tb[0]) + 34
-        draw.rounded_rectangle((bx, 276, bx + bw, 322), radius=10, fill=PANEL, outline=ACCENT_DIM, width=2)
-        draw.text((bx + 17, 284), badge, font=tag_font, fill=ACCENT)
-        bx += bw + 18
 
     img.save(BANNER_DIR / "banner.png")
 
@@ -126,9 +118,6 @@ def make_social():
     draw.text((474, 320), "Press Ctrl+F anywhere to highlight", font=sub_font, fill=MUTED)
     draw.text((474, 368), "chests, terminals & modded storage.", font=sub_font, fill=MUTED)
 
-    draw.rounded_rectangle((474, 444, 1130, 502), radius=12, fill=PANEL, outline=ACCENT, width=3)
-    pill_font = load_font(28, bold=True)
-    draw.text((500, 456), "Fabric • Forge • NeoForge  |  1.21.1 – 26.3", font=pill_font, fill=ACCENT)
 
     img.save(BANNER_DIR / "social.png")
 
