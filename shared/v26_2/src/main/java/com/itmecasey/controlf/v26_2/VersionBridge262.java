@@ -74,25 +74,25 @@ public final class VersionBridge262 implements VersionBridge {
     public KeyMapping createSearchKeyMapping() {
         return new KeyMapping(
                 "key.controlf.search",
-                ControlFConstants.KEY_F,
+                InputConstants.getKey("key.keyboard.f").getValue(),
                 KeyMapping.Category.register(Identifier.fromNamespaceAndPath(ControlFConstants.MOD_ID, "main"))
         );
     }
 
     @Override
     public boolean isCtrlDown(Minecraft mc) {
+        int lctrl = InputConstants.getKey("key.keyboard.left.control").getValue();
+        int rctrl = InputConstants.getKey("key.keyboard.right.control").getValue();
         try {
             // 26.3+: InputConstants.isKeyDown(int)
             java.lang.reflect.Method m = InputConstants.class.getMethod("isKeyDown", int.class);
-            return (boolean) m.invoke(null, ControlFConstants.KEY_LCONTROL)
-                    || (boolean) m.invoke(null, ControlFConstants.KEY_RCONTROL);
+            return (boolean) m.invoke(null, lctrl) || (boolean) m.invoke(null, rctrl);
         } catch (Throwable ignored) {
             try {
                 // 26.2: InputConstants.isKeyDown(Window, int)
                 Object win = mc.getWindow();
                 java.lang.reflect.Method m = InputConstants.class.getMethod("isKeyDown", win.getClass(), int.class);
-                return (boolean) m.invoke(null, win, ControlFConstants.KEY_LCONTROL)
-                        || (boolean) m.invoke(null, win, ControlFConstants.KEY_RCONTROL);
+                return (boolean) m.invoke(null, win, lctrl) || (boolean) m.invoke(null, win, rctrl);
             } catch (Throwable ignored2) {
                 return false;
             }

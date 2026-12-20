@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.12.4
+
+- Fixed: on Minecraft 26.3 (SDL3), pressing `Ctrl+F` did nothing because `ControlFConstants` used hardcoded GLFW keycodes and modifiers (`KEY_F=70`, `KEY_LCONTROL=341`, `KEY_RCONTROL=345`, `MOD_CONTROL=2`) instead of SDL3 values (`9`, `224`, `228`, `192`).
+- Fixed: `VersionBridge262`, `ForgeHooks` (`forge_26_2`), and `SearchModalScreen262` now resolve `F` and `Control` via `InputConstants.getKey(...)` and use `KeyEvent`'s `hasControlDown()`, `isConfirmation()`, and `isEscape()` helpers so both 26.2 (GLFW) and 26.3 (SDL3) work.
+
 ## 2026.12.3
 
 - Fixed: the combined jars did not work on most Minecraft versions. There is now one jar for each mod loader and Minecraft version.

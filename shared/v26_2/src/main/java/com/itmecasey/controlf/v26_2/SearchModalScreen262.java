@@ -124,12 +124,11 @@ public final class SearchModalScreen262 extends Screen {
 
     @Override
     public boolean keyPressed(KeyEvent event) {
-        int keyCode = event.key();
-        if (keyCode == ControlFConstants.KEY_ENTER || keyCode == ControlFConstants.KEY_KP_ENTER) {
+        if (event.isConfirmation()) {
             submitAndClose();
             return true;
         }
-        if (keyCode == ControlFConstants.KEY_ESCAPE) {
+        if (event.isEscape()) {
             onClose();
             return true;
         }

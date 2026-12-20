@@ -1,5 +1,6 @@
 package com.itmecasey.controlf.forge;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.itmecasey.controlf.ControlFConstants;
 import com.itmecasey.controlf.client.ControlFClient;
 import com.itmecasey.controlf.platform.VersionBridge;
@@ -50,7 +51,7 @@ public final class ForgeHooks {
 
     @SubscribeEvent
     public static boolean onScreenKeyPressed(ScreenEvent.KeyPressed.Pre event) {
-        if (event.getInfo().key() == ControlFConstants.KEY_F && (event.getInfo().modifiers() & ControlFConstants.MOD_CONTROL) != 0) {
+        if (event.getInfo().key() == InputConstants.getKey("key.keyboard.f").getValue() && event.getInfo().hasControlDown()) {
             Minecraft mc = Minecraft.getInstance();
             double mx = mc.mouseHandler.xpos() * mc.getWindow().getGuiScaledWidth() / Math.max(1, mc.getWindow().getScreenWidth());
             double my = mc.mouseHandler.ypos() * mc.getWindow().getGuiScaledHeight() / Math.max(1, mc.getWindow().getScreenHeight());
