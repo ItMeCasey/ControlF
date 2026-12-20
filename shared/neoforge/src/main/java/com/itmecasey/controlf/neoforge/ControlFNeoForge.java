@@ -98,8 +98,9 @@ public final class ControlFNeoForge implements PlatformBridge {
 
     private void onScreenKeyPressed(ScreenEvent.KeyPressed.Pre event) {
         int keyCode = extractKeyCode(event);
-        int modifiers = extractModifiers(event);
-        if (keyCode == ControlFConstants.KEY_F && (modifiers & ControlFConstants.MOD_CONTROL) != 0) {
+        int expectedF = resolveKeyF();
+        boolean ctrlDown = isCtrlModifier(event);
+        if (keyCode == expectedF && ctrlDown) {
             Minecraft mc = Minecraft.getInstance();
             double mx = mc.mouseHandler.xpos() * mc.getWindow().getGuiScaledWidth() / Math.max(1, mc.getWindow().getScreenWidth());
             double my = mc.mouseHandler.ypos() * mc.getWindow().getGuiScaledHeight() / Math.max(1, mc.getWindow().getScreenHeight());
@@ -227,6 +228,25 @@ public final class ControlFNeoForge implements PlatformBridge {
             } catch (Throwable ignored2) {
                 return -1;
             }
+        }
+    }
+
+    private static int resolveKeyF() {
+        try {
+            Class<?> ic = Class.forName("com.mojang.blaze3d.platform.InputConstants");
+            Object key = ic.getMethod("getKey", String.class).invoke(null, "key.keyboard.f");
+            return (int) key.getClass().getMethod("getValue").invoke(key);
+        } catch (Throwable ignored) {
+            return ControlFConstants.KEY_F;
+        }
+    }
+
+    private static boolean isCtrlModifier(ScreenEvent.KeyPressed.Pre event) {
+        try {
+            Object keyEvent = event.getClass().getMethod("getKeyEvent").invoke(event);
+            return (boolean) keyEvent.getClass().getMethod("hasControlDown").invoke(keyEvent);
+        } catch (Throwable ignored) {
+            return (extractModifiers(event) & ControlFConstants.MOD_CONTROL) != 0;
         }
     }
 

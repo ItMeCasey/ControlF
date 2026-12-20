@@ -1,5 +1,6 @@
 package com.itmecasey.controlf.fabric;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.itmecasey.controlf.ControlFConstants;
 import com.itmecasey.controlf.client.ControlFClient;
 import com.itmecasey.controlf.network.ControlFPayloads;
@@ -28,7 +29,7 @@ public final class FabricHooks {
 
     public static void registerScreenKeyHook(Minecraft client, Screen screen) {
         ScreenKeyboardEvents.allowKeyPress(screen).register((s, keyEvent) -> {
-            if (keyEvent.key() == ControlFConstants.KEY_F && (keyEvent.modifiers() & ControlFConstants.MOD_CONTROL) != 0) {
+            if (keyEvent.key() == InputConstants.getKey("key.keyboard.f").getValue() && keyEvent.hasControlDown()) {
                 double mx = client.mouseHandler.xpos() * client.getWindow().getGuiScaledWidth() / Math.max(1, client.getWindow().getScreenWidth());
                 double my = client.mouseHandler.ypos() * client.getWindow().getGuiScaledHeight() / Math.max(1, client.getWindow().getScreenHeight());
                 ControlFClient.onCtrlFPressed(s, mx, my);
