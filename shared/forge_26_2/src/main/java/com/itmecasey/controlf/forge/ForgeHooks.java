@@ -8,10 +8,13 @@ import com.itmecasey.controlf.version.VersionBootstrap;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.resources.Identifier;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.event.RenderHighlightEvent;
 import net.minecraftforge.client.event.ScreenEvent;
+import net.minecraftforge.client.settings.KeyConflictContext;
+import net.minecraftforge.client.settings.KeyModifier;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
@@ -35,7 +38,14 @@ public final class ForgeHooks {
     }
 
     private static void onRegisterKeys(RegisterKeyMappingsEvent event) {
-        searchKey = VersionBridge.Holder.get().createSearchKeyMapping();
+        searchKey = new KeyMapping(
+                "key.controlf.search",
+                KeyConflictContext.UNIVERSAL,
+                KeyModifier.CONTROL,
+                InputConstants.getKey("key.keyboard.f"),
+                KeyMapping.Category.register(Identifier.fromNamespaceAndPath(ControlFConstants.MOD_ID, "main")),
+                0
+        );
         event.register(searchKey);
     }
 
@@ -43,8 +53,7 @@ public final class ForgeHooks {
     public static void onClientTick(TickEvent.ClientTickEvent.Post event) {
         ControlFClient.onClientTick();
         Minecraft mc = Minecraft.getInstance();
-        if (VersionBridge.Holder.get().getScreen(mc) == null && searchKey != null && searchKey.consumeClick()
-                && VersionBridge.Holder.get().isCtrlDown(mc)) {
+        if (VersionBridge.Holder.get().getScreen(mc) == null && searchKey != null && searchKey.consumeClick()) {
             ControlFClient.onCtrlFPressed(null, 0, 0);
         }
     }

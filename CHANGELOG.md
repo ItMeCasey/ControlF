@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.5
+
+- Fixed: on Forge 26.2/26.3, `key.controlf.search` is now registered with `KeyConflictContext.UNIVERSAL` and `KeyModifier.CONTROL` so it displays and binds as `CTRL + F` in the Controls screen.
+
 ## 2026.12.4
 
 - Fixed: on Minecraft 26.3 (SDL3), pressing `Ctrl+F` did nothing because `ControlFConstants` used hardcoded GLFW keycodes and modifiers (`KEY_F=70`, `KEY_LCONTROL=341`, `KEY_RCONTROL=345`, `MOD_CONTROL=2`) instead of SDL3 values (`9`, `224`, `228`, `192`).
