@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.6
+
+- Fixed: on Forge 1.21.1, 26.1.2, 26.2 and 26.3, a dedicated server crashed while loading the mod.
+
 ## 2026.12.5
 
 - Fixed: on Forge 26.2/26.3, `key.controlf.search` is now registered with `KeyConflictContext.UNIVERSAL` and `KeyModifier.CONTROL` so it displays and binds as `CTRL + F` in the Controls screen.

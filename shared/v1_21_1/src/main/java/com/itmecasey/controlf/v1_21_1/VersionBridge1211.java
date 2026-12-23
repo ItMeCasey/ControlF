@@ -51,7 +51,7 @@ public final class VersionBridge1211 implements VersionBridge {
 
     @Override
     public Screen createSearchModal(Screen parent) {
-        return new SearchModalScreen1211(parent);
+        return ClientScreens1211.searchModal(parent);
     }
 
     @Override
