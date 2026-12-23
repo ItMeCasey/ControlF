@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.7
+
+- Fixed: on NeoForge and Fabric 1.21.1, 26.1.2, 26.2 and 26.3, a dedicated server crashed while loading the mod.
+
 ## 2026.12.6
 
 - Fixed: on Forge 1.21.1, 26.1.2, 26.2 and 26.3, a dedicated server crashed while loading the mod.

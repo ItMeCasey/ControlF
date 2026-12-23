@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-23
-Summary: Forge dedicated server crash is fixed in source for Forge 2026.12.6, released.
+Summary: The dedicated server crash is fixed in source for NeoForge and Fabric (2026.12.7), not yet released.
 Spend: none
 
 ## Released
@@ -17,3 +17,7 @@ Spend: none
 ## Forge 2026.12.6 server startup
 - [x] Forge dedicated server crash fixed; the Forge development server starts on every changed build (w:3)
 - [x] Release Forge 2026.12.6 (CurseForge Release, GitHub Latest) (w:2)
+
+## NeoForge and Fabric 2026.12.7 server startup
+- [~] Dedicated server crash fixed; every changed build starts the development server (w:3)
+- [ ] Release 2026.12.7, waiting for Casey's OK (w:2)
