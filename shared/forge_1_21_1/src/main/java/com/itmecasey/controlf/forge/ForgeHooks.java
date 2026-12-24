@@ -18,8 +18,6 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import org.joml.Matrix4f;
-import org.joml.Quaternionf;
 import org.lwjgl.glfw.GLFW;
 
 public final class ForgeHooks {
@@ -87,8 +85,8 @@ public final class ForgeHooks {
     @SubscribeEvent
     public static void onRenderLevel(RenderLevelStageEvent event) {
         if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) {
+            // Minecraft has already turned the view by now; the pose must not turn it again
             PoseStack ps = new PoseStack();
-            ps.mulPose(new Matrix4f().rotation(event.getCamera().rotation().conjugate(new Quaternionf())));
             VersionBootstrap.renderHighlights(ps, event.getCamera());
         }
     }

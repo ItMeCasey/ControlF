@@ -34,6 +34,7 @@ public final class ControlFForge implements PlatformBridge {
         VersionBootstrap.init();
         PlatformBridge.Holder.set(this);
         ControlFMod.init(getConfigDir());
+        ForgeNetwork.init();
 
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ForgeHooks.registerClient(context);
@@ -62,12 +63,15 @@ public final class ControlFForge implements PlatformBridge {
                     mc.execute(() -> ControlFClient.onSearchResultsReceived(results, q.displayLabel()));
                 }
             });
+        } else if (mc.getConnection() != null) {
+            ForgeNetwork.request(mc.getConnection().getConnection(),
+                    new com.itmecasey.controlf.network.ControlFPayloads.SearchRequestPayload(exactItemId, textQuery, radius));
         }
     }
 
     @Override
     public void sendSearchResultsToPlayer(ServerPlayer player, List<SearchResultEntry> results, String queryLabel) {
-        // Handled on singleplayer integrated server or Forge SimpleChannel
+        ForgeNetwork.sendResults(player, results, queryLabel);
     }
 
     @Override

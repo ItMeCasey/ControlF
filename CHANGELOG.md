@@ -3,7 +3,10 @@
 ## 2026.12.7
 
 - Fixed: on NeoForge and Fabric 1.21.1, 26.1.2, 26.2 and 26.3, a dedicated server crashed while loading the mod.
+- Fixed: on Forge, a search on a dedicated server now also finds items in containers you have not opened.
+- Fixed: on Forge 1.21.1, the outlines around found containers were drawn in the wrong place when you looked around.
 - Replaced a call that NeoForge has deprecated for registering the key category.
+- Forge 26.2 servers need Forge 65.1.10 or newer; Forge 65.1.7 itself crashes on a dedicated server.
 
 ## 2026.12.6
 
