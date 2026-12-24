@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-23
-Summary: 2026.12.7 fixes the NeoForge and Fabric dedicated server crash, searching on Forge servers and the Forge outlines; its release is being published.
+Summary: 2026.12.7 fixes the NeoForge and Fabric dedicated server crash, searching on Forge servers and the Forge outlines; released on GitHub and uploaded to CurseForge.
 Spend: none
 
 ## Released
@@ -21,4 +21,4 @@ Spend: none
 ## NeoForge and Fabric 2026.12.7 server startup
 - [x] Dedicated server crash fixed; all 12 builds start the development server and a client joins on Forge 26.3 (w:3)
 - [~] Forge: searching on a dedicated server, Minecraft's block outline kept on 26.x, outlines placed right on 1.21.1; reviewed and the clients load a world, not looked at in the game (w:2)
-- [ ] Release 2026.12.7, waiting for Casey's OK (w:2)
+- [x] Release 2026.12.7, all 12 builds (GitHub Latest, uploaded to CurseForge as Release) (w:2)
