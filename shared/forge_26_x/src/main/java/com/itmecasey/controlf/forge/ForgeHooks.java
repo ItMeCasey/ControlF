@@ -35,6 +35,7 @@ public final class ForgeHooks {
 
     private static void onRegisterKeys(RegisterKeyMappingsEvent event) {
         searchKey = VersionBridge.Holder.get().createSearchKeyMapping();
+        KeyMapping.Category.register(searchKey.getCategory().id());
         event.register(searchKey);
     }
 

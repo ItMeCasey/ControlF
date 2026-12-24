@@ -75,7 +75,7 @@ public final class VersionBridge262 implements VersionBridge {
         return new KeyMapping(
                 "key.controlf.search",
                 InputConstants.getKey("key.keyboard.f").getValue(),
-                KeyMapping.Category.register(Identifier.fromNamespaceAndPath(ControlFConstants.MOD_ID, "main"))
+                new KeyMapping.Category(Identifier.fromNamespaceAndPath(ControlFConstants.MOD_ID, "main"))
         );
     }
 

@@ -76,7 +76,7 @@ public final class VersionBridge26x implements VersionBridge {
                 "key.controlf.search",
                 InputConstants.Type.KEYSYM,
                 ControlFConstants.KEY_F,
-                KeyMapping.Category.register(Identifier.fromNamespaceAndPath(ControlFConstants.MOD_ID, "main"))
+                new KeyMapping.Category(Identifier.fromNamespaceAndPath(ControlFConstants.MOD_ID, "main"))
         );
     }
 

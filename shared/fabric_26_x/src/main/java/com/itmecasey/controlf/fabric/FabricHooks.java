@@ -24,6 +24,7 @@ public final class FabricHooks {
     }
 
     public static KeyMapping registerKeyMapping(KeyMapping mapping) {
+        KeyMapping.Category.register(mapping.getCategory().id());
         return KeyMappingHelper.registerKeyMapping(mapping);
     }
 

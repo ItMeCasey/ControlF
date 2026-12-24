@@ -83,7 +83,7 @@ public final class ControlFNeoForge implements PlatformBridge {
 
     private void onRegisterKeys(RegisterKeyMappingsEvent event) {
         searchKey = VersionBridge.Holder.get().createSearchKeyMapping();
-        event.register(searchKey);
+        NeoForgeHooks.registerKeyMapping(event, searchKey);
     }
 
     private void onClientTick(ClientTickEvent.Post event) {
