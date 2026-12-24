@@ -3,7 +3,6 @@ package com.itmecasey.controlf.forge;
 import com.itmecasey.controlf.ControlFConstants;
 import com.itmecasey.controlf.client.ControlFClient;
 import com.itmecasey.controlf.platform.VersionBridge;
-import com.itmecasey.controlf.version.VersionBootstrap;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -82,13 +81,16 @@ public final class ForgeHooks {
         }
     }
 
+    // One of these two fires every frame. Setting a custom renderer here would replace the game's own block outline.
     @SubscribeEvent
     public static boolean onRenderHighlight(RenderHighlightEvent.Block event) {
-        event.setCustomRenderer((source, stack, translucent, state) -> {
-            if (!translucent) {
-                VersionBootstrap.renderHighlights(stack, event.getCamera());
-            }
-        });
+        ForgeOutlines.render(event.getCamera());
+        return false;
+    }
+
+    @SubscribeEvent
+    public static boolean onRenderHighlight(RenderHighlightEvent.Entity event) {
+        ForgeOutlines.render(event.getCamera());
         return false;
     }
 }
